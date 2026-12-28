@@ -41,7 +41,7 @@ const Slideshow = ({ images }: { images: string[] }) => {
               alt={`Slide ${i + 1}`}
               className="absolute w-[80%] sm:w-[85%] lg:w-[60%] max-w-[600px] rounded-xl shadow-lg"
               style={{ transform: "translateX(-50%)" }}
-              initial={{ opacity: 1, scale: 1 }}
+              initial={false} // Render slides in position on the server
               animate={{
                 opacity,
                 scale,

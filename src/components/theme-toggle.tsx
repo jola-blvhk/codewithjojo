@@ -1,38 +1,24 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
-import { TbSunFilled } from "react-icons/tb";
 import { FaMoon } from "react-icons/fa";
+import { TbSunFilled } from "react-icons/tb";
 
-const ThemeToggle: React.FC = () => {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+// Both icons are rendered and CSS shows the right one, because the theme isn't
+// known on the server.
+const ThemeToggle = ({ label }: { label: string }) => {
+  const { resolvedTheme, setTheme } = useTheme();
 
-  const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
-  };
-
-  const isActive = theme === "light";
-
-  const switchClasses = `flex items-center justify-center text-dark rounded-full transform ${
-    isActive ? " text-purple-100 " : "text-white "
-  } `;
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return <div></div>;
   return (
-    <div
-      className={`relative grid content-center justify-center ${isActive ? "bg-p border border-gray-100" : "bg-purple-200"} w-12 h-12  rounded-full p-1 cursor-pointer `}
-      onClick={toggleTheme}
+    <button
+      type="button"
+      aria-label={label}
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="grid place-items-center w-12 h-12 rounded-full border border-gray-100 text-purple-100 dark:border-transparent dark:bg-purple-200 dark:text-white"
     >
-      <button className={switchClasses}>
-        {isActive ? <FaMoon size={22} /> : <TbSunFilled size={30} />}
-      </button>
-    </div>
+      <FaMoon size={22} className="dark:hidden" />
+      <TbSunFilled size={30} className="hidden dark:block" />
+    </button>
   );
 };
 

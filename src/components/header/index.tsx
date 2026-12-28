@@ -10,22 +10,29 @@ import ThemeToggle from "../theme-toggle";
 import { usePathname } from "next/navigation";
 import HandDrawnText from "./hand-drawn-text";
 import AnimatedThemeToggle from "../animated-theme-toggle";
+import LanguageSwitcher, { LanguageOptions } from "../language-switcher";
+import { localePath, type Locale } from "@/i18n/config";
+import { dictionaries } from "@/i18n/dictionaries";
+import { RESUME_URL } from "@/lib/links";
 
-export default function Header() {
+export default function Header({ locale }: { locale: Locale }) {
+  const { nav } = dictionaries[locale];
+  const homePath = localePath(locale, "/");
+  const workPath = localePath(locale, "/work");
   const pathname = usePathname();
   const [dropNav, setDropNav] = useState(false);
 
   const navLinks = [
-    { title: "Projects", link: "/" },
-    { title: "About me", link: "/about-me" },
-    { title: "Resume", link: "https://drive.google.com/file/d/1ijlC1vTCeC3n25S8leXm7IJcsM79PbRn/view?usp=sharing"},
+    { title: nav.work, link: workPath },
+    { title: nav.about, link: localePath(locale, "/about-me") },
+    { title: nav.resume, link: RESUME_URL },
   ];
 
   return (
     <header className="paddingX sticky top-0 z-50 bg-white dark:bg-purple-100 backdrop-blur-lg backdrop-filter dark:backdrop-filter-dark pt-6 md:pt-8 pb-4 md:pb-0 ">
       <div className="maxWidthSection flex justify-between items-center">
         {/* Logo */}
-        <Link href="/">
+        <Link href={homePath}>
           <Image
             src={Logo}
             width={100}
@@ -37,11 +44,12 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <div className="hidden md:block">
-          <ul className="flex gap-[51px] items-center">
+          <ul className="flex gap-6 lg:gap-[51px] items-center">
             {navLinks.map((link, index) => {
               const isActive =
                 pathname === link.link ||
-                (link.link === "/" && pathname.startsWith("/project-details"));
+                (link.link === workPath &&
+                  pathname.startsWith(localePath(locale, "/project-details")));
 
               return (
                 <Link
@@ -65,7 +73,10 @@ export default function Header() {
                 </Link>
               );
             })}
-            <ThemeToggle />
+            <li className="flex items-center gap-3">
+              <LanguageSwitcher locale={locale} />
+              <ThemeToggle label={dictionaries[locale].switchTheme} />
+            </li>
           </ul>
         </div>
 
@@ -98,7 +109,8 @@ export default function Header() {
             {navLinks.map((link, index) => {
               const isActive =
                 pathname === link.link ||
-                (link.link === "/" && pathname.startsWith("/project-details"));
+                (link.link === workPath &&
+                  pathname.startsWith(localePath(locale, "/project-details")));
 
               return (
                 <li key={index}>
@@ -116,7 +128,15 @@ export default function Header() {
                 </li>
               );
             })}
-            <AnimatedThemeToggle />
+            <li>
+              <LanguageOptions
+                locale={locale}
+                onSelect={() => setDropNav(false)}
+              />
+            </li>
+            <li>
+              <AnimatedThemeToggle label={dictionaries[locale].switchTheme} />
+            </li>
           </ul>
         </div>
       )}

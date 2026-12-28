@@ -1,20 +1,9 @@
-"use client";
-import { motion } from "framer-motion";
-
+// Fades in with CSS rather than JavaScript, so server-rendered content is
+// visible before (or without) hydration.
 export default function AnimatedWrapper({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-          transition={{ duration: 1.8 }}
-          className=""
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className="page-fade-in">{children}</div>;
 }

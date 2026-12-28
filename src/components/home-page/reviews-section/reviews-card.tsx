@@ -1,25 +1,20 @@
 import Avatar from "@/components/avatar";
 
-
-
 interface ReviewCardProps {
   name: string;
-  role: string;
+  byline: string;
   imageSrc?: string;
   text: string;
-  company: string;
+  note: string | null;
 }
-
-
 
 const ReviewCard: React.FC<ReviewCardProps> = ({
   name,
-  role,
+  byline,
   imageSrc,
   text,
-  company,
+  note,
 }) => {
- 
   return (
     <div className="relative px-7 py-8 md:py-10 mx-4 sm:mx-0  max-w-md rounded-lg ">
       {/* Curved Edges */}
@@ -87,13 +82,20 @@ const ReviewCard: React.FC<ReviewCardProps> = ({
         <div>
           <h3 className="text-sm md:text-lg font-medium">{name}</h3>
           <p className="text-sm  text-gray-500 dark:text-gray-400">
-            {role} at {company}
+            {byline}
           </p>
         </div>
       </div>
 
       {/* Testimonial Text */}
-    <p className="text-sm leading-8  text-center md:text-left md:text-base md:leading-10 ">{text}</p>
+      <p className="text-sm leading-8  text-center md:text-left md:text-base md:leading-10 ">
+        {text}
+      </p>
+      {note && (
+        <p className="mt-2 text-xs text-center md:text-left text-gray-500 dark:text-gray-400">
+          {note}
+        </p>
+      )}
     </div>
   );
 };

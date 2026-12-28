@@ -19,7 +19,7 @@ const Avatar = ({ name, src }: { name: string; src?: string }) => {
   return src ? (
     <Image
       src={src}
-      alt="User Avatar"
+      alt={name}
       width={40}
       height={40}
       className="w-12 h-12 md:w-14  md:h-14  rounded-full object-cover"

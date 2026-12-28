@@ -1,66 +1,61 @@
+"use client";
+
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import GreenLight from "../../../../public/assets/green-light.svg";
 import GreenDark from "../../../../public/assets/green-dark.svg";
-import ProfilePicture from "../../../../public/assets/profile-picture.svg";
-import SmallProfilePicture from "../../../../public/assets/small-profile-picture.svg";
+import ProfilePicture from "../../../../public/assets/profile-picture.webp";
 import AnimatedSkills from "./animated-skills";
 import AnimatedArrows from "./animated-arrows";
-import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
+import type { Locale } from "@/i18n/config";
+import { dictionaries } from "@/i18n/dictionaries";
 
-const HeroSection = () => {
-  const { theme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  const [isSmallScreen, setIsSmallScreen] = useState(false);
+const HeroSection = ({ locale }: { locale: Locale }) => {
+  const { hero, sendMail } = dictionaries[locale];
 
-  useEffect(() => {
-    const checkScreenSize = () => {
-      setIsSmallScreen(window.innerWidth < 640);
-    };
-
-    checkScreenSize();
-    window.addEventListener("resize", checkScreenSize);
-    return () => window.removeEventListener("resize", checkScreenSize);
-  }, []);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Prevents hydration issues
-  if (!mounted) return null;
   return (
     <div className="relative pt-4 pb-6 md:py-9 lg:flex justify-between items-center">
       <div className="sm: w-full  lg:w-[95%] xl:w-[60%]">
         <div className=" pl-1.5 pr-2 pb-1 pt-1.5 w-fit  md:pl-3 md:pr-4 text-xs md:text-base  md:py-3  gap-1.5 md:gap-3 border border-gray-100 rounded-[40px] dark:bg-purple-200 flex items-center">
+          {/* Swapped with CSS because the server can't know the theme */}
           <Image
-            src={theme === "dark" ? GreenDark : GreenLight}
-            alt="green-light"
+            src={GreenLight}
+            alt=""
             width={20}
             height={20}
-            className="w-3 h-auto md:w-6  "
+            className="w-3 h-auto md:w-6 dark:hidden"
           />
-          <p>Open to work</p>
+          <Image
+            src={GreenDark}
+            alt=""
+            width={20}
+            height={20}
+            className="hidden w-3 h-auto md:w-6 dark:block"
+          />
+          <p>{hero.availability}</p>
         </div>
 
         <h1 className="font-bold mt-3 md:mt-4  text-3xl  sm:text-4xl md:text-5xl xl:text-6xl leading-[70px] sm:leading-[80px] lg:leading-[96px] xl:leading-[96px] ">
           <Image
-            src={isSmallScreen ? SmallProfilePicture : ProfilePicture}
-            width={50}
-            height={50}
-            alt="Jojo"
-            quality={100}
+            src={ProfilePicture}
+            preload
+            width={120}
+            height={124}
+            alt="Oluremi Bello"
             className="inline mr-5 sm:mr-7  md:mr-10  w-[60px] sm:w-[90px] md:w-[120px] h-auto rounded-xl"
           />{" "}
-          Hi, I&rsquo;m Oluremi !<br />
-          <span className="text-gray-100">a</span>{" "}
-          <span className="text-pink-100">Front-end Developer</span>
+          {hero.greeting}
+          <br />
+          {hero.article && (
+            <>
+              <span className="text-gray-100">{hero.article}</span>{" "}
+            </>
+          )}
+          <span className="text-pink-100 xl:whitespace-nowrap">{hero.job}</span>
         </h1>
         <p className="lg:w-[80%] sm:mt-3 leading-7 text-sm sm:text-base sm:leading-9   md:leading-9 lg:leading-10 lg:text-lg md:text-xl">
-          I craft visually appealing and user-friendly web experiences with
-          clean, efficient code. Passionate about turning ideas into
-          interactive, responsive, and accessible digital solutions.
+          {hero.intro}
         </p>
 
         <motion.button
@@ -72,7 +67,7 @@ const HeroSection = () => {
           whileTap={{ scale: 0.95 }} // Click effect (shrink)
           whileFocus={{ boxShadow: "0 0 12px rgba(255,255,255,0.5)" }} // Focus ring effect
         >
-          Send a mail
+          {sendMail}
         </motion.button>
       </div>
 
