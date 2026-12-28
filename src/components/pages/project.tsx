@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProjectDetails from "@/components/project-details-page/main-page";
-import { alternatesFor, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 import { localizeProject } from "@/i18n/sanity-content";
+import { pageMetadata } from "@/lib/metadata";
 import {
   getProject,
   getProjectSlugs,
   projectImageUrl,
+  projectShareUrl,
 } from "@/sanity/projects";
 
 export const projectStaticParams = async () =>
@@ -24,33 +26,19 @@ export async function projectMetadata(
 ): Promise<Metadata> {
   const project = await getLocalizedProject(slug, locale);
 
-  const title = `${project.title.trim()} | Oluremi Bello`;
-  const description = project.tagline ?? project.description;
+  const name = project.title.trim();
   // Social sites don't display SVG previews
   const preview = [project.imageUrl, ...(project.images ?? [])].find(
     (url) => url && !url.endsWith(".svg"),
   );
 
-  return {
-    title,
-    description,
-    alternates: alternatesFor(locale, `/project-details/${slug}`),
-    openGraph: {
-      title,
-      description,
-      type: "website",
-      images: preview
-        ? [
-            {
-              url: projectImageUrl(preview, 1200, 630),
-              width: 1200,
-              height: 630,
-            },
-          ]
-        : undefined,
-    },
-    twitter: { card: preview ? "summary_large_image" : "summary" },
-  };
+  return pageMetadata({
+    locale,
+    path: `/project-details/${slug}`,
+    title: `${name} | Oluremi Bello`,
+    description: project.tagline ?? project.description,
+    image: preview ? { url: projectShareUrl(preview), alt: name } : undefined,
+  });
 }
 
 export default async function ProjectPage({

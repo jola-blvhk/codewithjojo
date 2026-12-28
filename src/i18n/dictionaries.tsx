@@ -2,7 +2,12 @@ import type { ReactNode } from "react";
 import type { Locale } from "./config";
 
 interface Dictionary {
-  meta: { title: string; description: string; aboutTitle: string };
+  meta: {
+    title: string;
+    description: string;
+    aboutTitle: string;
+    aboutDescription: string;
+  };
   nav: { work: string; about: string; resume: string };
   switchTheme: string;
   chooseLanguage: string;
@@ -52,8 +57,10 @@ const en: Dictionary = {
   meta: {
     title: "Oluremi Bello | Software Engineer",
     description:
-      "Oluremi Bello is a software engineer and the product owner of Blnk Cloud and Blnk Maps. See projects in fintech, health, e-commerce, games and more.",
+      "I turn ideas into products people can rely on. Right now, that’s Blnk Cloud and Blnk Maps. Come see my work, what I care about and what I’m up to.",
     aboutTitle: "About me | Oluremi Bello",
+    aboutDescription:
+      "Software engineer, product owner and fantasy book lover. Here’s what I’m building at Blnk, how I like to work and what I’m into.",
   },
   nav: { work: "Work", about: "About me", resume: "Resume" },
   switchTheme: "Switch between light and dark mode",
@@ -166,8 +173,10 @@ const pt: Dictionary = {
   meta: {
     title: "Oluremi Bello | Engenheira de Software",
     description:
-      "Oluremi Bello é engenheira de software e product owner da Blnk Cloud e do Blnk Maps. Conheça projetos de fintech, saúde, comércio eletrónico, jogos e mais.",
+      "Transformo ideias em produtos em que as pessoas podem confiar. Neste momento, a Blnk Cloud e o Blnk Maps. Venha ver o meu trabalho e o que ando a fazer.",
     aboutTitle: "Sobre mim | Oluremi Bello",
+    aboutDescription:
+      "Engenheira de software, product owner e fã de livros de fantasia. Saiba o que estou a criar na Blnk, como trabalho e do que gosto.",
   },
   nav: { work: "Trabalho", about: "Sobre mim", resume: "Currículo" },
   switchTheme: "Alternar entre o modo claro e o modo escuro",

@@ -48,3 +48,7 @@ export const projectImageUrl = (
   width: number,
   height: number,
 ) => builder.image(source).width(width).height(height).auto("format").url();
+
+/** JPEG, because some apps don't show WebP images in link previews. */
+export const projectShareUrl = (source: string) =>
+  builder.image(source).width(1200).height(630).format("jpg").quality(85).url();
