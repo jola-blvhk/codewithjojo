@@ -1,19 +1,16 @@
-import React, { useState, useEffect } from "react";
+"use client";
+
+import React, { useEffect } from "react";
 import ReviewCard from "./reviews-card";
 import { client } from "@/sanity/client";
 import imageUrlBuilder from "@sanity/image-url";
 import { SanityImageSource } from "@sanity/image-url/lib/types/types";
-import { SanityDocument } from "next-sanity";
+import type { Review } from "@/sanity/home";
+import type { Locale } from "@/i18n/config";
+import { dictionaries } from "@/i18n/dictionaries";
+import { localizeReview } from "@/i18n/sanity-content";
 import "keen-slider/keen-slider.min.css";
 import { useKeenSlider } from "keen-slider/react";
-
-const ALL_REVIEWS_QUERY = `*[_type == "review"] {
- fullName,
-  Role,
-  company,
-  review,
-  "imageUrl": image.asset->url,
-}`;
 
 const { projectId, dataset } = client.config();
 
@@ -22,27 +19,13 @@ const urlFor = (source: SanityImageSource) =>
     ? imageUrlBuilder({ projectId, dataset }).image(source)
     : null;
 
-const options = { next: { revalidate: 30 } };
+interface ReviewsSectionProps {
+  reviews: Review[];
+  locale: Locale;
+}
 
-const ReviewsSection = () => {
-  const [reviews, setReviews] = useState<SanityDocument[]>([]);
-
-  useEffect(() => {
-    const fetchReviews = async () => {
-      try {
-        const data = await client.fetch<SanityDocument[]>(
-          ALL_REVIEWS_QUERY,
-          {},
-          options
-        );
-        setReviews(data);
-      } catch (error) {
-        console.error("Error fetching reviews:", error);
-      }
-    };
-    fetchReviews();
-  }, []);
-
+const ReviewsSection = ({ reviews, locale }: ReviewsSectionProps) => {
+  const t = dictionaries[locale].reviews;
   // Keen slider setup
   const [sliderRef, instanceRef] = useKeenSlider(
     {
@@ -67,7 +50,7 @@ const ReviewsSection = () => {
         setTimeout(() => s.next(), 5000);
       },
     },
-    []
+    [],
   );
 
   // Ensure re-render on screen resize
@@ -80,13 +63,18 @@ const ReviewsSection = () => {
   return (
     <section className="my-14 md:my-16 lg:my-20 xl:my-32">
       <h1 className="font-bold text-center text-3xl lg:text-5xl">
-        See what <span className="text-pink-100">others</span> are saying
+        {t.title}
       </h1>
 
       <div ref={sliderRef} className="keen-slider mt-10 md:mt-16">
-        {reviews.map((review, index) => {
+        {reviews.map((original, index) => {
+          const review = localizeReview(original, locale);
           const reviewImageUrl = review.imageUrl
-            ? urlFor(review.imageUrl)?.width(60).height(60).url()
+            ? urlFor(review.imageUrl)
+                ?.width(120)
+                .height(120)
+                .auto("format")
+                .url()
             : null;
 
           return (
@@ -96,10 +84,10 @@ const ReviewsSection = () => {
             >
               <ReviewCard
                 name={review.fullName}
-                role={review.Role}
-                company={review.company}
+                byline={t.byline(review.Role, review.company)}
+                note={review.isTranslated ? t.translated : null}
                 text={review.review}
-                imageSrc={reviewImageUrl || "./placeholder.png"}
+                imageSrc={reviewImageUrl || undefined}
               />
             </div>
           );

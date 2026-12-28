@@ -1,11 +1,16 @@
+"use client";
+
 import Image from "next/image";
 import React from "react";
 import Logo from "../../../public/assets/logo.png";
 import { BsGithub } from "react-icons/bs";
 import { FaLinkedinIn } from "react-icons/fa6";
 import Link from "next/link";
+import type { Locale } from "@/i18n/config";
+import { dictionaries } from "@/i18n/dictionaries";
 
-const Footer = () => {
+const Footer = ({ locale }: { locale: Locale }) => {
+  const t = dictionaries[locale];
   const date = new Date().getFullYear();
   return (
     <>
@@ -27,7 +32,7 @@ const Footer = () => {
           }
           className=" text-white mt-6 sm:mt-3 py-2.5 px-[22.3px] w-full  sm:py-5 sm:px-12 rounded-[50px] text-sm md:text-base lg:text-lg bg-black"
         >
-          Send a mail
+          {t.sendMail}
         </button>
 
         <div className="flex text-black dark:text-white items-center gap-6 mt-6 m-auto w-fit">
@@ -43,7 +48,7 @@ const Footer = () => {
       </section>
 
       <p className="text-xs md:text-sm text-center mb-8 md:mb-12">
-        © {date} All rights reserved. – Designed by Ojuolape Bello
+        © {date} {t.rights}
       </p>
     </>
   );

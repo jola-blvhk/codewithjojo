@@ -25,7 +25,7 @@ const AnimatedArrows = () => {
         }}
         className="absolute top-0"
       >
-        <Image src={Arrow} alt="Arrow 1" width={50} height={50} />
+        <Image src={Arrow} alt="" width={50} height={50} />
       </motion.div>
 
       {/* Second Arrow - Rotates to diagonal */}
@@ -46,7 +46,7 @@ const AnimatedArrows = () => {
         }}
         className="absolute top-[40%]"
       >
-        <Image src={Arrow} alt="Arrow 2" width={42} height={50} />
+        <Image src={Arrow} alt="" width={42} height={50} />
       </motion.div>
 
       {/* Third Arrow - Rotates downward */}
@@ -67,7 +67,7 @@ const AnimatedArrows = () => {
         }}
         className="absolute top-[80%]"
       >
-        <Image src={Arrow} alt="Arrow 3" width={48} height={50} />
+        <Image src={Arrow} alt="" width={48} height={50} />
       </motion.div>
     </div>
   );
