@@ -1,8 +1,13 @@
-import type { Metadata } from "next";
 import HomePage from "@/components/pages/home";
-import { alternatesFor } from "@/i18n/config";
+import { dictionaries } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { alternates: alternatesFor("pt", "/") };
+export const metadata = pageMetadata({
+  locale: "pt",
+  path: "/",
+  title: dictionaries.pt.meta.title,
+  description: dictionaries.pt.meta.description,
+});
 
 export default function Home() {
   return <HomePage locale="pt" />;

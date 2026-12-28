@@ -17,14 +17,12 @@ const poppins = Poppins({
 
 // Vercel sets this to the site's main domain, so previews follow a custom one
 const siteUrl =
-  process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "codewithjojo.vercel.app";
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "oluremibello.com";
 
 export const siteMetadata = (locale: Locale): Metadata => ({
   metadataBase: new URL(`https://${siteUrl}`),
   title: dictionaries[locale].meta.title,
   description: dictionaries[locale].meta.description,
-  openGraph: { type: "website", siteName: "Oluremi Bello" },
-  twitter: { card: "summary_large_image" },
 });
 
 /** The <html> shell that both languages' root layouts share. */

@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import AboutMe from "@/components/pages/about-me";
-import { alternatesFor } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  locale: "pt",
+  path: "/about-me",
   title: dictionaries.pt.meta.aboutTitle,
-  alternates: alternatesFor("pt", "/about-me"),
-};
+  description: dictionaries.pt.meta.aboutDescription,
+});
 
 export default function AboutMePage() {
   return <AboutMe locale="pt" />;
